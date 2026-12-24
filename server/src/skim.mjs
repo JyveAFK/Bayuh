@@ -195,11 +195,11 @@ export function captionDraft(text) {
 }
 
 // ---- Who, where and how many ----
-const NOT_NAMES = /^(?:The|A|An|In|On|At|It|He|She|They|This|That|These|Those|But|And|For|From|After|Before|When|While|As|If|By|With|More|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Here|There|His|Her|Their|Its|One|Some|Many|Most|All|According|However|Meanwhile|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December|Reuters|President|Minister|Prime|Former|Senator|Read|What|Why|How|Who|Mr|Mrs|Ms|Dr)$/;
+const NOT_NAMES = /^(?:The|A|An|In|On|At|It|He|She|They|This|That|These|Those|But|And|For|From|After|Before|When|While|As|If|By|With|More|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Here|There|His|Her|Their|Its|One|Some|Many|Most|All|According|However|Meanwhile|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December|Reuters|President|Minister|Prime|Governor|PM|Former|Senator|Read|What|Why|How|Who|Mr|Mrs|Ms|Dr)$/;
 const GROUPS = /\b(?:Party|Ministry|Court|Council|Congress|Parliament|Senate|Agency|Department|Company|Corporation|University|League|Cup|Bank|Union|Nations|Army|Navy|Force|Guard|Commission|Committee|Association|Organi[sz]ation|Institute|Times|News|Post|Street|River|Sea|Ocean|Strait|Island|Islands|Mountain|City|Province|County|State|States|House|Office|Agreement|Act|War|Games|Airport|Airlines|Group|Fund|Assembly|Government|Republic|Federation|Museum|Hospital|Centre|Center|Governorate|Administration|Exchange|Service|Democratic|National|International|Federal|Supreme|World|General|East|West|North|South|Middle|New|Las|Los|San|United|Super|Air|District|Upazila|Terminal|Directorate|SpaceX|Starship|Flight|Station|Route|Plant|Tower|Bay|Boca|Valley|Lake|Park|Town|Village|Region|Zone|Area|Movement|Authority|Police|Command|Department|Championship|Prize|Bani|Festival)\b/;
 function peopleIn(text) {
   const tally = new Map();
-  for (const [name] of text.matchAll(/\p{Lu}[\p{L}'’.-]+(?:\s(?:(?:al|bin|de|da|van|von|del|di|el)\s|al-)?\p{Lu}[\p{L}'’-]+){1,3}/gu)) {
+  for (const [name] of text.matchAll(/\p{Lu}[\p{L}'’-]+(?:\s(?:(?:al|bin|de|da|van|von|del|di|el)\s|al-)?\p{Lu}[\p{L}'’-]+){1,3}/gu)) {
     const parts = name.replace(/['’]s\b/g, '').split(' ');
     while (parts.length && (NOT_NAMES.test(parts[0]) || isPlaceWord(parts[0]))) parts.shift();
     const clean = parts.join(' ');
