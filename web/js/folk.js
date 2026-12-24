@@ -38,6 +38,21 @@ export const CAST = {
   bluePlayer2: { tunic: 'blue', trim: 'cream', hose: 'cream', hose2: 'cream', hair: 'navy', belt: 'cream', tache: true },
   redPlayer: { tunic: 'russet', trim: 'navy', hose: 'navy', hose2: 'navy', hair: 'gold', belt: 'navy' },
   redPlayer2: { tunic: 'russet', trim: 'navy', hose: 'navy', hose2: 'navy', hair: 'navy', belt: 'navy', beard: true },
+  // Added for the first version.
+  queen: { tunic: 'blue', trim: 'gold', robe: true, cloak: 'terra', head: 'queen', capcol: 'cream', belt: 'gold' },
+  commander: { tunic: 'grey', trim: 'gold', hose: 'navy', hose2: 'terra', cloak: 'russet', head: 'helm', hair: 'grey', beard: true, mail: true, belt: 'gold' },
+  merchant: { tunic: 'olive', trim: 'gold', hose: 'terra', hose2: 'terra', cloak: 'gold', head: 'brim', capcol: 'russet', hair: 'navy', beard: true, belt: 'russet' },
+  scholar: { tunic: 'navy', trim: 'cream', robe: true, head: 'square', capcol: 'ink', hair: 'grey', beard: true, belt: 'terra' },
+  judge: { tunic: 'russet', trim: 'cream', robe: true, cloak: 'cream', head: 'cap', capcol: 'cream', hair: 'grey', belt: 'navy' },
+  farmer: { tunic: 'buff', trim: 'olive', hose: 'olive', hose2: 'russet', head: 'brim', capcol: 'gold', hair: 'russet', belt: 'olive' },
+  sailor: { tunic: 'navy', trim: 'cream', hose: 'cream', hose2: 'buff', head: 'cap', capcol: 'terra', hair: 'gold', beard: true, belt: 'terra' },
+  builder: { tunic: 'gold', trim: 'russet', hose: 'navy', hose2: 'blue', hair: 'terra', tache: true, belt: 'russet' },
+  youth: { tunic: 'teal', trim: 'gold', hose: 'terra', hose2: 'gold', hair: 'gold', belt: 'gold' },
+  woman1: { tunic: 'gold', trim: 'terra', robe: true, long: true, hair: 'russet', belt: 'teal' },
+  woman2: { tunic: 'sage', trim: 'navy', robe: true, long: true, hair: 'navy', belt: 'terra' },
+  runner: { tunic: 'cream', trim: 'terra', hose: 'buff', hose2: 'buff', head: 'band', capcol: 'terra', hair: 'navy', belt: 'terra' },
+  stone: { tunic: 'grey', trim: 'cream', hose: 'grey', hose2: 'grey', cloak: 'grey', hair: 'grey', beard: true, belt: 'cream' }, // only for the statue
+  runner2: { tunic: 'gold', trim: 'teal', hose: 'buff', hose2: 'buff', head: 'band', capcol: 'teal', long: true, hair: 'russet', belt: 'teal' },
 };
 
 export const STAND = { lean: 0, nod: 0, af: [25, 40], ab: [-15, 10], lf: [8, 2], lb: [-10, -14], hf: 'open', hb: 'open', feet: [78, 78] };
@@ -106,11 +121,20 @@ export function drawFolk(cl, who, x, ground, pose, S = 4, f = 1) {
     if (K.mail) cl.mail(body);
   } else {
     const hx = 9, gy = low - 2;
+    if (P.sit) {
+      // A seated robe falls over the knees.
+      fill([[20, gy - 1], [30, gy + 1.5], [25, gy + 2.6], [18, gy + 2.4]], 'navy', 0, 2);
+      fill([up(31, 1.5), up(29.5, 5.2), up(20, 6.2), up(6, 5), [16, -3], [24, 1], [26, 10], [25, gy], [14, gy + 1.5], [8, gy], [6, 13], [-5, 9], [-8, 4],
+        up(6, -5), up(20, -6), up(29.5, -5.2), up(31, -1.5)], K.tunic);
+      fill([[25, gy], [14, gy + 1.5], [8, gy], [8, gy - 3.5], [14, gy - 2], [25.3, gy - 3.5]], K.trim, 0, 2);
+      thread([[4, 2], [18, 5], [20, gy - 4]], 1.8); thread([[2, 6], [12, 9], [14, gy - 4]], 1.8);
+    } else {
     fill([[3, gy - 1], [12, gy + 1.5], [7, gy + 2.6], [2, gy + 2.4]], 'navy', 0, 2);
     fill([up(31, 1.5), up(29.5, 5.2), up(20, 6.2), up(6, 4.8), [7, 18], [hx, gy], [0, gy + 1.8], [-11, gy], [-8, 18],
       up(6, -5), up(20, -6), up(29.5, -5.2), up(31, -1.5)], K.tunic);
     fill([[hx, gy], [0, gy + 1.8], [-11, gy], [-10.6, gy - 3.5], [0, gy - 1.8], [hx - 0.4, gy - 3.5]], K.trim, 0, 2);
     for (const t of [-6, -1.5, 4]) thread([up(3, t * 0.5), [t, 20], [t * 1.15, gy - 4]], 1.8);
+    }
   }
   fill([up(6, 5.4), up(6, -5.4), up(3.6, -5.4), up(3.6, 5.4)], K.belt ?? 'navy', 0, 2, false);
 
@@ -128,22 +152,32 @@ export function drawFolk(cl, who, x, ground, pose, S = 4, f = 1) {
   thread(h([[0.05, -0.1], [0.22, -0.03], [0.38, -0.1]]), P.asleep ? 1.8 : 1.2);
   thread(h([[-0.04, -0.38], [0.2, -0.47], [0.48, -0.34]]), 1.6);
   thread(h(P.sad ? [[0.6, 0.44], [0.45, 0.44], [0.3, 0.56]] : [[0.6, 0.45], [0.36, 0.47]]), 1.6);
-  if (K.head !== 'veil' && K.head !== 'hood') {
+  if (!['veil', 'hood', 'queen'].includes(K.head)) {
     const hair = K.hair ?? 'terra';
     fill(h([[0.52, -0.56], [0.42, -0.98], [0, -1.16], [-0.5, -1.02], [-0.8, -0.5], [-0.78, 0.1], [-0.6, 0.5], [-0.36, 0.3], [-0.3, -0.15], [-0.1, -0.5], [0.2, -0.62]]), hair, 40, 2);
+    if (K.long) fill(h([[-0.2, -1], [-0.7, -0.85], [-0.95, 0], [-1.1, 1.2], [-1.35, 2.3], [-0.85, 2.5], [-0.5, 1.4], [-0.4, 0.4], [-0.35, -0.3]]), hair, 80, 2);
     if (K.beard) fill(h([[0.5, 0.56], [0.2, 0.42], [-0.2, 0.3], [-0.42, 0.3], [-0.35, 0.75], [0.05, 1.15], [0.42, 1.35], [0.62, 0.95]]), hair, 90, 1.8);
     if (K.tache) thread(h([[0.7, 0.33], [0.45, 0.36], [0.2, 0.52]]), 3, hair);
   }
-  if (K.head === 'crown') {
+  if (K.head === 'veil' || K.head === 'queen') {
+    fill(h([[0.45, -0.72], [0.3, -1.1], [-0.15, -1.25], [-0.7, -1], [-0.95, -0.3], [-1, 0.7], [-1.5, 1.9], [-0.7, 2.3], [-0.1, 1.9], [0.3, 1.35], [0.45, 1.02], [0.05, 0.9], [-0.3, 0.5], [-0.32, -0.1], [-0.05, -0.58]]), K.capcol, 80, 2);
+    thread(h([[-0.6, -0.4], [-0.7, 0.6], [-1, 1.8]]), 1.5);
+  }
+  if (K.head === 'crown' || K.head === 'queen') {
     fill(h([[-0.72, -0.72], [-0.86, -1.4], [-0.5, -1.12], [-0.32, -1.62], [-0.04, -1.2], [0.24, -1.62], [0.36, -1.12], [0.7, -1.36], [0.58, -0.66], [0, -0.8]]), 'gold', 0, 2, false);
   } else if (K.head === 'helm') {
     fill(h([[0.66, -0.5], [0.42, -1.15], [-0.02, -1.85], [-0.5, -1.2], [-0.78, -0.42], [0, -0.55]]), 'grey', 90, 2.2);
     fill(h([[0.5, -0.6], [0.72, -0.56], [0.8, 0.08], [0.66, 0.1]]), 'gold', 90, 1.7, false);
   } else if (K.head === 'cap') {
     fill(h([[0.6, -0.6], [0.5, -1.05], [0.05, -1.35], [-0.55, -1.2], [-0.85, -0.6], [-0.2, -0.72]]), K.capcol, 0, 2);
-  } else if (K.head === 'veil') {
-    fill(h([[0.45, -0.72], [0.3, -1.1], [-0.15, -1.25], [-0.7, -1], [-0.95, -0.3], [-1, 0.7], [-1.5, 1.9], [-0.7, 2.3], [-0.1, 1.9], [0.3, 1.35], [0.45, 1.02], [0.05, 0.9], [-0.3, 0.5], [-0.32, -0.1], [-0.05, -0.58]]), K.capcol, 80, 2);
-    thread(h([[-0.6, -0.4], [-0.7, 0.6], [-1, 1.8]]), 1.5);
+  } else if (K.head === 'brim') {
+    fill(h([[0.5, -0.75], [0.35, -1.3], [-0.05, -1.5], [-0.5, -1.35], [-0.7, -0.72]]), K.capcol, 0, 2);
+    fill(h([[1.15, -0.5], [0.5, -0.78], [-0.3, -0.84], [-1.3, -0.5], [-0.4, -0.55], [0.4, -0.5]]), K.capcol, 0, 2);
+  } else if (K.head === 'square') {
+    fill(h([[0.55, -0.62], [0.5, -1.05], [-0.6, -1.05], [-0.75, -0.5], [-0.1, -0.7]]), K.capcol, 0, 2, false);
+    fill(h([[1, -1.02], [0.1, -1.3], [-1.1, -1.12], [-0.2, -0.88]]), K.capcol, 0, 2, false);
+  } else if (K.head === 'band') {
+    fill(h([[0.6, -0.72], [0.56, -0.46], [-0.75, -0.3], [-0.82, -0.58]]), K.capcol, 0, 1.8, false);
   } else if (K.head === 'hood') {
     fill(h([[0.62, -0.6], [0.35, -1.1], [-0.2, -1.4], [-0.95, -1.55], [-0.9, -0.6], [-0.85, 0.5], [-1.15, 1.5], [-0.2, 1.9], [0.7, 1.5], [0.42, 0.98], [-0.02, 0.86], [-0.34, 0.45], [-0.36, -0.15], [-0.02, -0.6]]), K.capcol, 70, 2.2);
   }
