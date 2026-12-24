@@ -9,4 +9,4 @@ if (!out) throw new Error('Say which folder to write to, for example: npm run ex
 const store = await new Store(config.data).open(config.seed);
 await mkdir(out, { recursive: true });
 for (const f of ['index.html', 'style.css', 'js']) await cp(join(config.web, f), join(out, f), { recursive: true });
-console.log(`Wrote ${await writePublic(join(out, 'tapestry'), store.stories)} panels to ${out}`);
+console.log(`Wrote ${await writePublic(join(out, 'tapestry'), store.stories, store.packs)} panels to ${out}`);

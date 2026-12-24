@@ -6,7 +6,7 @@
   },
   "scripts": {
     "start": "node src/main.mjs",
-    "daily": "node src/main.mjs --once",
+    "read": "node src/main.mjs --once",
     "export": "node src/export.mjs",
     "test": "node --test"
   },

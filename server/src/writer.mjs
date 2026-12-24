@@ -7,6 +7,7 @@ import { LONGEST, compose } from './scene.mjs';
 export class Unusable extends Error {}
 
 const names = (list) => z.enum(Object.keys(list));
+// Drawing packs can add to the collection at any time, so the lists are read afresh for each scene.
 const parts = (kind) => z.enum([...new Set(Object.values(ARRANGEMENTS).flatMap((a) => Object.entries(a.parts)).filter(([, p]) => p[0] === kind).map(([name]) => name))]);
 
 export const SORTED = z.object({
@@ -19,7 +20,7 @@ export const SORTED = z.object({
     region: z.string(),
   })),
 });
-export const DRAFT = z.object({
+export const draftShape = () => z.object({
   says: z.string(), red: z.array(z.string()), teal: z.array(z.string()),
   layout: names(ARRANGEMENTS),
   people: z.array(z.object({ part: parts('people'), who: names(PEOPLE), doing: names(ACTIONS), carrying: names(CARRIED).nullable() })),
@@ -48,7 +49,7 @@ For each story also give:
 Answer for every number exactly once.`;
 
 const list = (o) => Object.entries(o).map(([k, v]) => `- ${k}: ${v}`).join('\n');
-const WRITE = `${ABOUT}
+const writeOrders = () => `${ABOUT}
 
 Write the scene for one story.
 
@@ -109,7 +110,7 @@ export function makeWriter(ask) {
       const task = `Category: ${item.category}\nNews text: ${item.text}`;
       let prompt = task, wrong;
       for (let i = 0; i < tries; i++) {
-        const draft = await ask({ system: WRITE, schema: DRAFT, effort: 'medium', prompt });
+        const draft = await ask({ system: writeOrders(), schema: draftShape(), effort: 'medium', prompt });
         try { return compose(draft); } catch (e) { wrong = e.message; }
         prompt = `${task}\n\nAn earlier try was:\n${JSON.stringify(draft)}\nIt could not be sewn. ${wrong}\nWrite the scene again with that put right.`;
       }
