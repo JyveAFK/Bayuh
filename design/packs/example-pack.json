@@ -1,0 +1,140 @@
+{
+ "format": "tapestry-pack",
+ "version": 1,
+ "name": "Example: sea, sky and speech",
+ "things": {
+  "submarine": {
+   "means": "a submarine",
+   "keywords": [
+    "submarine",
+    "u-boat"
+   ],
+   "sober": false,
+   "drawing": [
+    {
+     "line": [[-20, 190], [-20, 290], [14, 290]],
+     "colour": "russet",
+     "width": 7,
+     "curved": false
+    },
+    {
+     "shape": [[-60, 130], [-48, 206], [36, 206], [52, 130]],
+     "fill": "terra",
+     "angle": 90,
+     "width": 3,
+     "curved": false
+    },
+    {
+     "shape": [[-226, 100], [-190, 58], [-60, 34], [90, 34], [190, 62], [224, 96], [180, 134], [70, 152], [-80, 152], [-180, 136]],
+     "fill": "grey",
+     "angle": 0,
+     "width": 3.4,
+     "curved": true
+    },
+    {
+     "shape": [[-206, 104], [-246, 150], [-232, 98], [-246, 48]],
+     "fill": "teal",
+     "angle": 90,
+     "width": 3,
+     "curved": false
+    },
+    {
+     "line": [[-180, 92], [0, 84], [196, 92]],
+     "colour": "gold",
+     "width": 5,
+     "curved": true
+    },
+    {
+     "dot": [-90, 116],
+     "size": 13,
+     "fill": "gold"
+    },
+    {
+     "dot": [-20, 118],
+     "size": 13,
+     "fill": "gold"
+    },
+    {
+     "dot": [50, 116],
+     "size": 13,
+     "fill": "gold"
+    },
+    {
+     "shape": [[-244, -4], [-240, 34], [-200, 48], [-160, 34], [-120, 48], [-80, 34], [-40, 48], [0, 34], [40, 48], [80, 34], [120, 48], [160, 34], [200, 48], [240, 34], [244, -4]],
+     "fill": "blue",
+     "angle": 0,
+     "width": 3,
+     "curved": false
+    },
+    {
+     "line": [[-220, 14], [-180, 24], [-140, 14], [-100, 24], [-60, 14], [-20, 24], [20, 14], [60, 24], [100, 14], [140, 24], [180, 14], [220, 24]],
+     "colour": "cream",
+     "width": 3,
+     "curved": false
+    }
+   ]
+  }
+ },
+ "carried": {
+  "microphone": {
+   "means": "a microphone",
+   "keywords": [
+    "microphone",
+    "press conference",
+    "podcast"
+   ],
+   "drawing": [
+    {
+     "line": [[-4, -34], [8, 30]],
+     "colour": "ink",
+     "width": 8,
+     "curved": false
+    },
+    {
+     "shape": [[-8, 28], [-12, 58], [8, 72], [28, 58], [24, 28]],
+     "fill": "grey",
+     "angle": 45,
+     "width": 2.6,
+     "curved": true
+    },
+    {
+     "line": [[-10, 40], [26, 40]],
+     "colour": "gold",
+     "width": 4,
+     "curved": false
+    }
+   ]
+  }
+ },
+ "people": {
+  "astronaut": {
+   "means": "an astronaut in a great round helmet",
+   "keywords": [
+    "astronaut",
+    "cosmonaut"
+   ],
+   "look": {
+    "tunic": "cream",
+    "trim": "blue",
+    "hose": "cream",
+    "hose2": "grey",
+    "belt": "terra",
+    "hair": "russet"
+   },
+   "hat": [
+    {
+     "line": [[60, -95], [-30, -112], [-112, -60], [-126, 30], [-80, 118], [0, 146], [84, 112], [124, 30], [108, -50], [60, -95]],
+     "colour": "blue",
+     "width": 7,
+     "curved": true
+    },
+    {
+     "line": [[-84, 80], [-20, 122]],
+     "colour": "gold",
+     "width": 3,
+     "curved": true
+    }
+   ]
+  }
+ }
+}

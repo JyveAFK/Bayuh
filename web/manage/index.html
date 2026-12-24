@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tapestry workshop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#253347">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="manage.css">
+</head>
+<body>
+<form id="sign-in" hidden>
+  <h1>Tapestry workshop</h1>
+  <label for="password">Password</label>
+  <input id="password" type="password" autocomplete="current-password" required>
+  <button class="main" type="submit">Sign in</button>
+  <p id="sign-in-trouble" class="trouble" role="alert"></p>
+</form>
+
+<div id="workshop" hidden>
+  <header>
+    <h1>Tapestry workshop</h1>
+    <button id="sign-out" type="button">Sign out</button>
+  </header>
+  <nav aria-label="Lists">
+    <button type="button" data-tab="news">News <span></span></button>
+    <button type="button" data-tab="live">Tapestry <span></span></button>
+    <button type="button" data-tab="aside">Put aside <span></span></button>
+    <button type="button" data-tab="drawings">Drawings <span></span></button>
+  </nav>
+  <main id="list"></main>
+</div>
+
+<main id="bench" hidden>
+  <header>
+    <button id="back" type="button">← Back</button>
+    <p id="status" role="status"></p>
+  </header>
+  <div id="cloth" tabindex="0" role="region" aria-label="Preview of the scene"></div>
+  <p id="wrong" class="trouble" role="alert"></p>
+  <div class="columns">
+    <section id="story" aria-label="The news story"></section>
+    <form id="draft" aria-label="The scene"></form>
+  </div>
+  <footer id="actions"></footer>
+</main>
+
+<dialog id="ask"><p></p><div class="row"><button type="button" value="no">Cancel</button><button type="button" class="main" value="yes"></button></div></dialog>
+<script type="module" src="manage.js"></script>
+</body>
+</html>

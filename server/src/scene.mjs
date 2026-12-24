@@ -14,12 +14,14 @@ export function roman(n) {
 
 const letters = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/ß/g, 'ss').replace(/[Øø]/g, 'o').replace(/[Łł]/g, 'l').replace(/[Ææ]/g, 'ae').replace(/[Đđ]/g, 'd').replace(/ı/g, 'i').toUpperCase();
 
+const words = (s) => letters(s.replace(/(\d),(?=\d{3})/g, '$1')).replace(/[.’'"“”]/g, '').replace(/[-–—/]/g, ' ').replace(/[:;,]/g, ' : ').split(/\s+/).filter(Boolean);
+
 /** The sentence as it is stitched: capitals, Roman numerals, and a colon for every pause. */
 export function captionFor(says, red = [], teal = []) {
-  const words = (s) => letters(s).replace(/[.’'"“”]/g, '').replace(/[-–—/]/g, ' ').replace(/[:;,]/g, ' : ').split(/\s+/).filter(Boolean);
+  if (/\d\.\d/.test(says)) throw new Error('Numbers with a decimal point cannot be stitched. Write them in words or leave them out.');
   const coloured = (list) => new Set(list.flatMap(words).filter((w) => w !== ':'));
   const reds = coloured(red), teals = coloured(teal);
-  const out = words(says.replace(/(\d),(?=\d{3})/g, '$1')).map((w) => {
+  const out = words(says).map((w) => {
     const mark = reds.has(w) ? '*' : teals.has(w) ? '~' : '';
     if (/^\d+$/.test(w)) {
       const n = Number(w);
@@ -31,6 +33,12 @@ export function captionFor(says, red = [], teal = []) {
   });
   while (out.at(-1) === ':') out.pop();
   return out.join(' ');
+}
+
+/** The words of a stitched sentence with the colour of each: '', 'red' or 'teal'. */
+export function colours(says, caption) {
+  const marks = caption.split(' ');
+  return words(says).slice(0, marks.length).map((word, i) => ({ word, colour: { '*': 'red', '~': 'teal' }[marks[i][0]] ?? '' })).filter((w) => w.word !== ':');
 }
 
 const known = (list, name, what) => { if (!Object.hasOwn(list, name)) throw new Error(`There is no ${what} called “${name}”.`); };
@@ -61,4 +69,16 @@ export function compose(draft) {
   const wrong = problems(layOut(scene));
   if (wrong.length) throw new Error(`The scene does not fit: ${wrong.join('; ')}.`);
   return { says, scene };
+}
+
+/** The other way round: the draft that a finished scene was made from, so that it can be changed. */
+export function decompose({ says, scene }) {
+  const { parts } = ARRANGEMENTS[scene.layout], people = [], things = [], coloured = colours(says, scene.caption);
+  for (const [part, [kind]] of Object.entries(parts)) {
+    for (const e of [].concat(scene[part] ?? [])) {
+      if (kind === 'things') things.push({ part, name: e }); else people.push({ part, who: e.who, doing: e.doing, carrying: e.with ?? null });
+    }
+  }
+  const only = (colour) => [...new Set(coloured.filter((w) => w.colour === colour).map((w) => w.word))];
+  return { says, red: only('red'), teal: only('teal'), layout: scene.layout, people, things, sky: scene.sky ?? 'none', border: scene.beasts };
 }

@@ -6,7 +6,12 @@ services:
       # Only this machine can open the page. To see it from a phone on the same network,
       # change 127.0.0.1 to this machine's own network address.
       - "127.0.0.1:8080:8080"
+      # The management screen. Never open this one to the internet.
+      - "127.0.0.1:8081:8081"
     environment:
+      TAPESTRY_PASSWORD: ${TAPESTRY_PASSWORD:-}
+      TAPESTRY_AUTO: ${TAPESTRY_AUTO:-}
+      TAPESTRY_HOURS: ${TAPESTRY_HOURS:-6}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       TAPESTRY_CONTACT: ${TAPESTRY_CONTACT:-}
     volumes:
