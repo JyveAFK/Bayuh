@@ -1,2 +1,5 @@
 __pycache__/
 /design/look-test/source/*.png
+node_modules/
+/data/
+.env

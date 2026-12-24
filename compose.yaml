@@ -1,0 +1,15 @@
+services:
+  tapestry:
+    build: .
+    restart: unless-stopped
+    ports:
+      # Only this machine can open the page. To see it from a phone on the same network,
+      # change 127.0.0.1 to this machine's own network address.
+      - "127.0.0.1:8080:8080"
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      TAPESTRY_CONTACT: ${TAPESTRY_CONTACT:-}
+    volumes:
+      - tapestry:/data
+volumes:
+  tapestry:

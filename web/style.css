@@ -36,6 +36,10 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-co
 .panel canvas { position: absolute; display: block; pointer-events: none; }
 .panel:focus-visible { outline-offset: -6px; outline-color: #a34c36; }
 
+#trouble { text-align: center; padding: 16px; }
+#trouble p { margin: 0 0 10px; }
+[hidden] { display: none !important; }
+
 #reading {
   display: grid; grid-template-columns: 44px minmax(0, 36rem) 44px; justify-content: center; align-items: center;
   gap: 14px; padding: 14px 16px; min-height: 176px; text-align: center;
@@ -51,8 +55,6 @@ dialog::backdrop { background: rgba(15, 21, 31, .7); }
 dialog h2 { margin: 0 0 8px; font-size: 26px; line-height: 1.1; }
 dialog a { color: #7c3324; }
 dialog button { border-color: #2b2a30; }
-dialog dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; border-block: 2px solid #a34c36; padding: 12px 0; margin: 0; }
-dt { font-weight: 600; } dd { margin: 0; }
 .small { font-size: 15px; }
 
 /* A phone held sideways: give nearly all the height to the tapestry. */
@@ -60,6 +62,6 @@ dt { font-weight: 600; } dd { margin: 0; }
   header { position: absolute; z-index: 2; right: 0; bottom: env(safe-area-inset-bottom); padding: 6px max(16px, env(safe-area-inset-right)) 6px 0; }
   h1 { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; }
   #tapestry { --h: calc(100svh - 74px - env(safe-area-inset-bottom)); }
-  #reading { min-height: 74px; padding: 4px 230px 4px max(16px, env(safe-area-inset-left)); justify-content: start; text-align: left; }
+  #reading { min-height: 74px; padding: 4px 312px 4px max(16px, env(safe-area-inset-left)); justify-content: start; text-align: left; }
   #when { display: none; } #says { font-size: 15px; line-height: 1.2; } #source { min-height: 26px; font-size: 15px; }
 }
