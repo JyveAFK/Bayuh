@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bayuh Tapinstry phone test</title>
+<meta name="claude:search" content="A test page showing recent news stories as embroidered scenes in one long sideways-scrolling tapestry, in the style of the Bayeux Tapestry. Stitched characters move, and tapping a scene opens the original news article. Also known as a news tapestry.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#253347">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1><canvas id="title" role="img" aria-label="Bayuh Tapinstry"></canvas></h1>
+  <div class="tools">
+    <button id="motion" type="button" aria-pressed="false">Pause</button>
+    <button id="notes-open" type="button">Test notes</button>
+  </div>
+</header>
+
+<main>
+  <div id="tapestry" tabindex="0" role="region" aria-label="The tapestry, oldest news first"></div>
+  <section id="reading" aria-label="The scene in view">
+    <button id="prev" type="button" aria-label="Earlier scene">←</button>
+    <div>
+      <p id="when"></p>
+      <p id="says"></p>
+      <a id="source" target="_blank" rel="noopener"></a>
+    </div>
+    <button id="next" type="button" aria-label="Later scene">→</button>
+  </section>
+</main>
+
+<dialog id="notes" aria-labelledby="notes-title">
+  <h2 id="notes-title">Test notes</h2>
+  <p>Swipe along the whole tapestry, then tap each scene to check that it opens its news story.</p>
+  <dl id="results"></dl>
+  <p>The numbers can’t see everything. If it felt jerky, trust your thumb.</p>
+  <p class="small">Drawn by AI from real news. Stories were found through <a href="https://en.wikipedia.org/wiki/Portal:Current_events" target="_blank" rel="noopener">Wikipedia’s current events pages</a>, and the captions are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
+  <button id="notes-close" type="button">Close</button>
+</dialog>
+<noscript>The tapestry needs JavaScript to be drawn.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
